@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GenAI Cert Coach</title>
+  <link rel="stylesheet" href="styles.css?v=6" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">AWS Certified Generative AI Developer – Professional</p>
+        <h1>GenAI Cert Coach</h1>
+        <p class="subtitle">Build focused study rounds by domain, then review what you learned at the end.</p>
+      </div>
+      <div class="exam-pill">
+        <span>Study streak</span>
+        <strong id="study-streak">0 days</strong>
+      </div>
+    </header>
+
+    <section class="grid summary-grid">
+      <article class="card">
+        <p class="label">Quick quiz done</p>
+        <strong id="quick-total" class="big-number">0</strong>
+      </article>
+      <article class="card">
+        <p class="label">Deep questions done</p>
+        <strong id="deep-total" class="big-number">0</strong>
+      </article>
+      <article class="card">
+        <p class="label">Flashcards reviewed</p>
+        <strong id="flash-total" class="big-number">0</strong>
+      </article>
+    </section>
+
+    <section class="grid content-grid">
+      <article class="card">
+        <div class="section-heading">
+          <div>
+            <p class="label">Session setup</p>
+            <h2>Build a study round</h2>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>Domain focus</span>
+          <select id="domain-select"></select>
+        </label>
+
+        <fieldset class="mode-options">
+          <legend>Include in this round</legend>
+          <label><input type="checkbox" id="mode-flashcards" checked /> Flashcards</label>
+          <label><input type="checkbox" id="mode-quick" checked /> Quick quiz</label>
+          <label><input type="checkbox" id="mode-deep" checked /> Deep questions</label>
+        </fieldset>
+
+        <div class="session-template">
+          <strong>Default full round</strong>
+          <span>5 flashcards · 5 quick quiz questions · 2 deep questions</span>
+        </div>
+
+        <button id="start-session">Start session</button>
+      </article>
+
+      <article class="card">
+        <div class="section-heading">
+          <div>
+            <p class="label">Progress by domain</p>
+            <h2>Questions completed</h2>
+          </div>
+        </div>
+        <div id="domain-progress" class="domain-progress"></div>
+      </article>
+    </section>
+
+    <section class="card session-card">
+      <div class="section-heading">
+        <div>
+          <p class="label">Current session</p>
+          <h2 id="session-title">No active session</h2>
+        </div>
+        <span id="session-counter" class="muted"></span>
+      </div>
+      <div id="session-panel" class="empty-state">
+        Choose a domain and start a study round.
+      </div>
+    </section>
+
+    <section class="card review-card" id="review-card" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="label">Session review</p>
+          <h2>Detailed answers</h2>
+        </div>
+      </div>
+      <div id="review-panel" class="review-panel"></div>
+    </section>
+  </main>
+
+  <script src="script.js?v=7"></script>
+</body>
+</html>
